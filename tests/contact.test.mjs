@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, expect, mock, spyOn, test } from 'bun:test';
 
-mock.module('$env/dynamic/private', () => ({
-	env: { RESEND_API_KEY: 'test', CONTACT_TO_EMAIL: 'team@example.com' }
+mock.module('$app/env/private', () => ({
+	RESEND_API_KEY: 'test',
+	CONTACT_TO_EMAIL: 'team@example.com',
+	CONTACT_FROM_EMAIL: undefined
 }));
 const { actions } = await import('../src/routes/contact/+page.server.ts');
 
@@ -62,6 +64,25 @@ test('waitlist still accepts an email alone', async () => {
 		intent: 'waitlist'
 	});
 	expect(send).toHaveBeenCalledTimes(1);
+});
+
+test('uses the private delivery settings and the default sender', async () => {
+	await submit({ message: 'Please arrange a demo.' });
+	const [, request] = send.mock.calls[0];
+	expect(request.headers.Authorization).toBe('Bearer test');
+	expect(JSON.parse(request.body)).toMatchObject({
+		from: 'Workhal website <onboarding@resend.dev>',
+		to: ['team@example.com'],
+		reply_to: 'test@mail.ru'
+	});
+});
+
+test('preserves the form values when Resend rejects delivery', async () => {
+	send.mockResolvedValueOnce(new Response(null, { status: 503 }));
+	const fields = { intent: 'demo', message: 'Please arrange a demo.' };
+	const result = await submit(fields);
+	expect(result.status).toBe(503);
+	expect(result.data).toMatchObject({ errorCode: 'unavailable', values: fields });
 });
 
 test('the honeypot still intercepts bots before validation', async () => {

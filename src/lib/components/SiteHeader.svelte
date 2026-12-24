@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { ArrowRight, Menu, X } from '@lucide/svelte';
-	import { getLocale, localizeHref, setLocale, type Locale } from '$lib/paraglide/runtime.js';
-	import { m } from '$lib/paraglide/messages.js';
+	import { getLocale, localizeHref, setLocale, type Locale } from '#lib/paraglide/runtime.js';
+	import { m } from '#lib/paraglide/messages.js';
 	import BrandMark from './BrandMark.svelte';
 	import { onMount } from 'svelte';
 
@@ -42,7 +42,7 @@
 	});
 </script>
 
-<header class:nav-scrolled={scrolled} class="site-header">
+<header class={['site-header', { 'nav-scrolled': scrolled }]}>
 	<div class="site-container header-inner">
 		<a class="brand" href={homeHref} aria-label={m.home_label()} onclick={closeMobile}>
 			<BrandMark class="brand-logo" />

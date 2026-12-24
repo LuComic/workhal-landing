@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { ArrowRight, Layers3, MessagesSquare, Repeat2 } from '@lucide/svelte';
-	import SiteFooter from '$lib/components/SiteFooter.svelte';
-	import SiteHeader from '$lib/components/SiteHeader.svelte';
-	import { entrance, textDecode } from '$lib/motion';
-	import { m } from '$lib/paraglide/messages.js';
-	import { getLocale, localizeHref } from '$lib/paraglide/runtime.js';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
+	import { entrance, textDecode } from '#lib/motion.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 
 	const locale = getLocale();
 	const canonicalUrl = $derived(new URL(page.url.pathname, page.url.origin).href);
@@ -59,7 +59,7 @@
 <main id="top" class="inner-page">
 	<section class="inner-hero about-hero">
 		<div class="site-container about-hero-inner">
-			<div class="inner-hero-copy" use:textDecode>
+			<div class="inner-hero-copy" {@attach textDecode}>
 				<h1 data-motion-text>{m.about_title()}</h1>
 				<p data-motion-fade>{m.about_intro()}</p>
 			</div>
@@ -68,10 +68,10 @@
 
 	<section class="about-story-section">
 		<div class="site-container about-story-grid">
-			<div class="section-heading-compact" use:textDecode>
+			<div class="section-heading-compact" {@attach textDecode}>
 				<h2 data-motion-text>{m.about_story_title()}</h2>
 			</div>
-			<div class="about-story-copy" use:entrance={{ delay: 0.08 }}>
+			<div class="about-story-copy" {@attach (node) => entrance(node, { delay: 0.08 })}>
 				<p>{m.about_story_paragraph_one()}</p>
 				<p>{m.about_story_paragraph_two()}</p>
 				<p>{m.about_story_paragraph_three()}</p>
@@ -81,18 +81,20 @@
 
 	<section class="about-problems-section">
 		<div class="site-container">
-			<div class="about-problems-heading" use:textDecode>
+			<div class="about-problems-heading" {@attach textDecode}>
 				<h2 data-motion-text>{m.about_problems_title()}</h2>
 				<p data-motion-fade>{m.about_problems_description()}</p>
 			</div>
 
-			<div class="about-problem-grid" use:entrance={{ staggerBy: 0.08, variant: 'card' }}>
+			<div
+				class="about-problem-grid"
+				{@attach (node) => entrance(node, { staggerBy: 0.08, variant: 'card' })}
+			>
 				{#each problems as problem, index}
-					{@const Icon = problem.icon}
 					<article class={`about-problem-card problem-tone-${problem.tone}`} data-motion-item>
 						<div class="problem-card-meta">
 							<span>{String(index + 1).padStart(2, '0')}</span>
-							<Icon size={24} />
+							<problem.icon size={24} />
 						</div>
 						<div>
 							<h3>{problem.title}</h3>
@@ -104,12 +106,12 @@
 		</div>
 	</section>
 
-	<section class="about-principle" use:textDecode>
+	<section class="about-principle" {@attach textDecode}>
 		<p data-motion-text>{m.about_principle()}</p>
 	</section>
 
 	<section class="inner-cta">
-		<div class="site-container inner-cta-grid" use:entrance>
+		<div class="site-container inner-cta-grid" {@attach entrance}>
 			<h2>{m.about_cta_title()}</h2>
 			<div>
 				<p>{m.about_cta_description()}</p>

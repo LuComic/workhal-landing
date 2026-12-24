@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 import { isCallbackSpam } from './spam.server';

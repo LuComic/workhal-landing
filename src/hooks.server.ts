@@ -1,6 +1,6 @@
-import type { Handle } from '@sveltejs/kit';
-import { getTextDirection, localizeHref } from '$lib/paraglide/runtime';
-import { paraglideMiddleware } from '$lib/paraglide/server';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { getTextDirection, localizeHref } from '#lib/paraglide/runtime.js';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
 
 const handleParaglide: Handle = ({ event, resolve }) => {
 	const requestedUrl = new URL(event.request.url);
@@ -18,14 +18,15 @@ const handleParaglide: Handle = ({ event, resolve }) => {
 			return new Response(null, { status: 307, headers });
 		}
 
-		event.request = request;
-
-		return resolve(event, {
-			transformPageChunk: ({ html }) =>
-				html
-					.replace('%paraglide.lang%', locale)
-					.replace('%paraglide.dir%', getTextDirection(locale))
-		});
+		return resolve(
+			{ ...event, request },
+			{
+				transformPageChunk: ({ html }) =>
+					html
+						.replace('%paraglide.lang%', locale)
+						.replace('%paraglide.dir%', getTextDirection(locale))
+			}
+		);
 	});
 };
 

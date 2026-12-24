@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getLocale, localizeHref } from '$lib/paraglide/runtime.js';
-	import { m } from '$lib/paraglide/messages.js';
+	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
+	import { m } from '#lib/paraglide/messages.js';
 	import BrandMark from './BrandMark.svelte';
 
 	const locale = getLocale();

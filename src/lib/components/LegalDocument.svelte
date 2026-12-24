@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import SiteFooter from './SiteFooter.svelte';
 	import SiteHeader from './SiteHeader.svelte';
-	import { getLocale, localizeHref } from '$lib/paraglide/runtime.js';
+	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 
 	let {
 		document,

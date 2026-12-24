@@ -16,25 +16,25 @@
 		ShieldCheck,
 		Users
 	} from '@lucide/svelte';
-	import SiteFooter from '$lib/components/SiteFooter.svelte';
-	import SiteHeader from '$lib/components/SiteHeader.svelte';
-	import * as Accordion from '$lib/components/ui/accordion';
-	import { m } from '$lib/paraglide/messages.js';
-	import { getLocale, localizeHref } from '$lib/paraglide/runtime.js';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
+	import * as Accordion from '#lib/components/ui/accordion/index.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import {
 		chaosToClarity,
 		entrance,
 		screenshotReveal,
 		screenshotScroll,
 		textDecode
-	} from '$lib/motion';
+	} from '#lib/motion.ts';
 
 	const locale = getLocale();
 	const pageTitle = m.page_title();
 	const pageDescription = m.page_description();
 	const previewDescription = m.preview_description();
 	const canonicalUrl = $derived(new URL(page.url.pathname, page.url.origin).href);
-	const previewImageUrl = $derived(new URL(asset('/og.png'), page.url).href);
+	const previewImageUrl = $derived(new URL(asset('og.png'), page.url.href).href);
 	const estonianUrl = $derived(new URL(localizeHref('/', { locale: 'et' }), page.url.origin).href);
 	const englishUrl = $derived(new URL(localizeHref('/', { locale: 'en' }), page.url.origin).href);
 	const openGraphLocale = locale === 'et' ? 'et_EE' : 'en_GB';
@@ -76,7 +76,7 @@
 				m.feature_today_detail_three()
 			],
 			tone: 'mint',
-			image: `/features/processed/today-${featureImageLocale}.png`
+			image: asset(`features/processed/today-${featureImageLocale}.png`)
 		},
 		{
 			icon: BookOpen,
@@ -89,7 +89,7 @@
 				m.feature_guides_detail_three()
 			],
 			tone: 'paper',
-			image: `/features/processed/guide-${featureImageLocale}.png`
+			image: asset(`features/processed/guide-${featureImageLocale}.png`)
 		},
 		{
 			icon: PencilLine,
@@ -102,7 +102,7 @@
 				m.feature_creation_detail_three()
 			],
 			tone: 'teal',
-			image: `/features/processed/creation-${featureImageLocale}.png`
+			image: asset(`features/processed/creation-${featureImageLocale}.png`)
 		},
 		{
 			icon: CalendarDays,
@@ -115,7 +115,7 @@
 				m.feature_calendar_detail_three()
 			],
 			tone: 'orange',
-			image: `/features/processed/calendar-${featureImageLocale}.png`
+			image: asset(`features/processed/calendar-${featureImageLocale}.png`)
 		},
 		{
 			icon: Megaphone,
@@ -128,7 +128,7 @@
 				m.feature_announcements_detail_three()
 			],
 			tone: 'ink',
-			image: `/features/processed/announcement-${featureImageLocale}.png`
+			image: asset(`features/processed/announcement-${featureImageLocale}.png`)
 		},
 		{
 			icon: FileText,
@@ -141,7 +141,7 @@
 				m.feature_documents_detail_three()
 			],
 			tone: 'paper',
-			image: `/features/processed/docs-${featureImageLocale}.png`
+			image: asset(`features/processed/docs-${featureImageLocale}.png`)
 		},
 		{
 			icon: Search,
@@ -154,7 +154,7 @@
 				m.feature_search_detail_three()
 			],
 			tone: 'mint',
-			image: `/features/processed/search-${featureImageLocale}.png`
+			image: asset(`features/processed/search-${featureImageLocale}.png`)
 		},
 		{
 			icon: ShieldCheck,
@@ -167,16 +167,16 @@
 				m.feature_access_detail_three()
 			],
 			tone: 'teal',
-			image: `/features/processed/employee-${featureImageLocale}.png`
+			image: asset(`features/processed/employee-${featureImageLocale}.png`)
 		}
 	];
 
 	const preloadImages = [
-		'/workhal-square.png',
-		'/guide.png',
-		'/today.png',
-		'/calendar.png',
-		'/login.png',
+		asset('workhal-square.png'),
+		asset('guide.png'),
+		asset('today.png'),
+		asset('calendar.png'),
+		asset('login.png'),
 		...productFeatures.map(({ image }) => image)
 	];
 </script>
@@ -211,7 +211,7 @@
 	<meta name="twitter:image:alt" content={m.preview_image_alt()} />
 
 	{#each preloadImages as image}
-		<link rel="preload" as="image" href={asset(image)} />
+		<link rel="preload" as="image" href={image} />
 	{/each}
 </svelte:head>
 
@@ -220,7 +220,11 @@
 <main id="top">
 	<section class="hero-intro">
 		<div class="site-container hero-inner">
-			<div class="hero-copy" use:entrance={{ distance: 18 }} use:textDecode>
+			<div
+				class="hero-copy"
+				{@attach (node) => entrance(node, { distance: 18 })}
+				{@attach textDecode}
+			>
 				<h1 data-motion-text>
 					{m.hero_title()}
 				</h1>
@@ -235,7 +239,7 @@
 					</a>
 				</div>
 			</div>
-			<div class="hero-facts" aria-label={m.workhal_highlights()} use:textDecode>
+			<div class="hero-facts" aria-label={m.workhal_highlights()} {@attach textDecode}>
 				<a
 					target="_blank"
 					href="https://app.workhal.com/en/join"
@@ -255,9 +259,9 @@
 		class="transformation"
 		id="before-after"
 		aria-label={m.before_after_label()}
-		use:chaosToClarity
+		{@attach chaosToClarity}
 	>
-		<div class="comparison chaos-side" use:textDecode>
+		<div class="comparison chaos-side" {@attach textDecode}>
 			<div class="comparison-label" data-motion-fade>{m.before_label()}</div>
 			<div class="comparison-copy">
 				<h2 data-motion-text>{m.before_title()}</h2>
@@ -270,14 +274,14 @@
 			</div>
 		</div>
 
-		<div class="comparison clarity-side" use:textDecode>
+		<div class="comparison clarity-side" {@attach textDecode}>
 			<div class="comparison-label" data-motion-fade>{m.after_label()}</div>
 			<div class="comparison-copy">
 				<h2 data-motion-text>{m.after_title()}</h2>
 				<p data-motion-fade>{m.after_description()}</p>
 			</div>
 			<div class="comparison-screen">
-				<img src="/guide.png" alt={m.guide_image_alt()} loading="eager" decoding="async" />
+				<img src={asset('guide.png')} alt={m.guide_image_alt()} loading="eager" decoding="async" />
 			</div>
 		</div>
 	</section>
@@ -285,7 +289,7 @@
 	<section
 		class="problem-strip"
 		aria-label={m.business_benefits_label()}
-		use:entrance={{ staggerBy: 0.06, variant: 'card', distance: 28 }}
+		{@attach (node) => entrance(node, { staggerBy: 0.06, variant: 'card', distance: 28 })}
 	>
 		<article data-motion-item>
 			<strong class="problem-label">{m.benefit_interruptions_label()}</strong>
@@ -311,7 +315,7 @@
 
 	<section class="product-section" id="product">
 		<div class="site-container product-layout">
-			<div class="product-copy" use:entrance use:textDecode>
+			<div class="product-copy" {@attach entrance} {@attach textDecode}>
 				<h2 data-motion-text>{m.today_title()}</h2>
 				<p data-motion-fade>{m.today_description()}</p>
 				<ul class="check-list" data-motion-item>
@@ -322,8 +326,17 @@
 				</ul>
 			</div>
 			<figure class="app-shot app-shot-main">
-				<div class="shot-frame shot-today" use:screenshotReveal={0.08} use:screenshotScroll>
-					<img src="/today.png" alt={m.today_image_alt()} loading="eager" decoding="async" />
+				<div
+					class="shot-frame shot-today"
+					{@attach (node) => screenshotReveal(node, 0.08)}
+					{@attach screenshotScroll}
+				>
+					<img
+						src={asset('today.png')}
+						alt={m.today_image_alt()}
+						loading="eager"
+						decoding="async"
+					/>
 				</div>
 			</figure>
 		</div>
@@ -331,12 +344,15 @@
 
 	<section class="feature-section">
 		<div class="site-container">
-			<div class="section-heading" use:textDecode>
+			<div class="section-heading" {@attach textDecode}>
 				<h2 data-motion-text>{m.tools_title()}</h2>
 				<p data-motion-fade>{m.tools_description()}</p>
 			</div>
 
-			<div class="feature-grid" use:entrance={{ staggerBy: 0.055, variant: 'card', distance: 28 }}>
+			<div
+				class="feature-grid"
+				{@attach (node) => entrance(node, { staggerBy: 0.055, variant: 'card', distance: 28 })}
+			>
 				<article class="feature-copy-card" data-motion-item>
 					<div class="feature-icon"><BookOpen size={22} /></div>
 					<h3>{m.tools_guides_title()}</h3>
@@ -355,14 +371,14 @@
 			</div>
 
 			<div class="screenshot-pair">
-				<figure class="app-shot" use:entrance>
+				<figure class="app-shot" {@attach entrance}>
 					<div class="shot-heading">
 						<CalendarDays size={20} />
 						<h3>{m.calendar_shot_title()}</h3>
 					</div>
-					<div class="shot-frame shot-calendar" use:screenshotReveal>
+					<div class="shot-frame shot-calendar" {@attach screenshotReveal}>
 						<img
-							src="/calendar.png"
+							src={asset('calendar.png')}
 							alt={m.calendar_image_alt()}
 							loading="eager"
 							decoding="async"
@@ -371,13 +387,18 @@
 					<figcaption>{m.calendar_shot_caption()}</figcaption>
 				</figure>
 
-				<figure class="app-shot" use:entrance={{ delay: 0.06 }}>
+				<figure class="app-shot" {@attach (node) => entrance(node, { delay: 0.06 })}>
 					<div class="shot-heading">
 						<KeyRound size={20} />
 						<h3>{m.login_shot_title()}</h3>
 					</div>
-					<div class="shot-frame shot-login" use:screenshotReveal={0.06}>
-						<img src="/login.png" alt={m.login_image_alt()} loading="eager" decoding="async" />
+					<div class="shot-frame shot-login" {@attach (node) => screenshotReveal(node, 0.06)}>
+						<img
+							src={asset('login.png')}
+							alt={m.login_image_alt()}
+							loading="eager"
+							decoding="async"
+						/>
 					</div>
 					<figcaption>{m.login_shot_caption()}</figcaption>
 				</figure>
@@ -387,7 +408,7 @@
 
 	<section class="feature-story" aria-labelledby="feature-story-title">
 		<div class="feature-story-sticky">
-			<div class="site-container feature-story-heading" use:textDecode>
+			<div class="site-container feature-story-heading" {@attach textDecode}>
 				<h2 id="feature-story-title" data-motion-text>
 					<span>{m.browse_features()}</span>
 					<ArrowRight class="feature-story-arrow" aria-hidden="true" />
@@ -403,7 +424,6 @@
 			>
 				<div class="feature-story-track">
 					{#each productFeatures as feature, index}
-						{@const Icon = feature.icon}
 						<article class={`feature-story-card feature-tone-${feature.tone}`}>
 							<div class="feature-story-copy">
 								<div class="feature-story-meta">
@@ -413,7 +433,7 @@
 											'0'
 										)}
 									</span>
-									<span><Icon size={19} /> {feature.label}</span>
+									<span><feature.icon size={19} /> {feature.label}</span>
 								</div>
 								<h3>{feature.title}</h3>
 								<p>{feature.description}</p>
@@ -440,12 +460,15 @@
 
 	<section class="workflow-section" id="difference">
 		<div class="site-container">
-			<div class="workflow-heading" use:textDecode>
+			<div class="workflow-heading" {@attach textDecode}>
 				<h2 data-motion-text>{m.difference_title()}</h2>
 				<p data-motion-fade>{m.difference_description()}</p>
 			</div>
 
-			<div class="workflow-grid" use:entrance={{ staggerBy: 0.06, variant: 'card', distance: 28 }}>
+			<div
+				class="workflow-grid"
+				{@attach (node) => entrance(node, { staggerBy: 0.06, variant: 'card', distance: 28 })}
+			>
 				<article class="workflow-step" data-motion-item>
 					<strong>{m.difference_start_label()}</strong>
 					<h3>{m.difference_start_title()}</h3>
@@ -466,7 +489,7 @@
 	</section>
 
 	<section class="audience-section" id="roles">
-		<div class="audience-panel employee-panel" use:entrance use:textDecode>
+		<div class="audience-panel employee-panel" {@attach entrance} {@attach textDecode}>
 			<div data-motion-item><Users size={28} /></div>
 			<h2 data-motion-fade>{m.employee_side()}</h2>
 			<h3 data-motion-text>{m.employee_title()}</h3>
@@ -495,7 +518,11 @@
 				</li>
 			</ul>
 		</div>
-		<div class="audience-panel manager-panel" use:entrance={{ delay: 0.07 }} use:textDecode>
+		<div
+			class="audience-panel manager-panel"
+			{@attach (node) => entrance(node, { delay: 0.07 })}
+			{@attach textDecode}
+		>
 			<div data-motion-item><ShieldCheck size={28} /></div>
 			<h2 data-motion-fade>{m.manager_side()}</h2>
 			<h3 data-motion-text>{m.manager_title()}</h3>
@@ -527,16 +554,16 @@
 	</section>
 
 	<section class="principle-section">
-		<blockquote data-motion-text use:textDecode>{m.principle_quote()}</blockquote>
+		<blockquote data-motion-text {@attach textDecode}>{m.principle_quote()}</blockquote>
 	</section>
 
 	<section class="faq-section" id="questions">
 		<div class="site-container faq-layout">
-			<div class="faq-heading" use:textDecode>
+			<div class="faq-heading" {@attach textDecode}>
 				<h2 data-motion-text>{m.faq_title()}</h2>
 				<p data-motion-fade>{m.faq_description()}</p>
 			</div>
-			<div class="faq-accordion" use:entrance={{ delay: 0.06 }}>
+			<div class="faq-accordion" {@attach (node) => entrance(node, { delay: 0.06 })}>
 				<Accordion.Root type="single" class="faq-list">
 					{#each faqs as faq, index}
 						<Accordion.Item value={`faq-${index}`}>
@@ -550,7 +577,7 @@
 	</section>
 
 	<section class="final-cta">
-		<div class="site-container final-inner" use:entrance use:textDecode>
+		<div class="site-container final-inner" {@attach entrance} {@attach textDecode}>
 			<h2 data-motion-text>{m.cta_title()}</h2>
 			<p data-motion-fade>{m.cta_description()}</p>
 			<a data-motion-item data-slot="button" class="button button-light" href="#product">

@@ -57,7 +57,7 @@ export function entrance(node: HTMLElement, options: EntranceOptions = {}) {
 		{ amount: 0.16, margin: '0px 0px -36px' }
 	);
 
-	return { destroy: stop };
+	return stop;
 }
 
 type DecodeCharacter = {
@@ -325,18 +325,16 @@ export function textDecode(node: HTMLElement) {
 		{ amount: 0.18, margin: '0px 0px -44px' }
 	);
 
-	return {
-		destroy: () => {
-			stop();
-			cancelAnimationFrame(resizeFrame);
-			resizeObserver.disconnect();
-			window.removeEventListener('resize', scheduleRemeasure);
-			controls.forEach((control) => control.stop());
-			prepared.forEach(({ canvas, cleanup }) => {
-				cleanup();
-				canvas.remove();
-			});
-		}
+	return () => {
+		stop();
+		cancelAnimationFrame(resizeFrame);
+		resizeObserver.disconnect();
+		window.removeEventListener('resize', scheduleRemeasure);
+		controls.forEach((control) => control.stop());
+		prepared.forEach(({ canvas, cleanup }) => {
+			cleanup();
+			canvas.remove();
+		});
 	};
 }
 
@@ -363,7 +361,7 @@ export function screenshotReveal(node: HTMLElement, delay = 0) {
 		{ amount: 0.18, margin: '0px 0px -32px' }
 	);
 
-	return { destroy: stop };
+	return stop;
 }
 
 export function chaosToClarity(node: HTMLElement) {
@@ -424,11 +422,9 @@ export function chaosToClarity(node: HTMLElement) {
 			)
 		: () => {};
 
-	return {
-		destroy: () => {
-			scrapStop();
-			guideStop();
-		}
+	return () => {
+		scrapStop();
+		guideStop();
 	};
 }
 
@@ -437,17 +433,11 @@ export function screenshotScroll(node: HTMLElement) {
 	const image = node.querySelector('img');
 	if (!image) return;
 
-	const movement = animate(image, { y: [14, -14], scaleY: 1.08 }, { duration: 1, ease: 'linear' });
-	movement.pause();
-	const stop = scroll(movement, {
-		target: node,
-		offset: ['start end', 'end start']
-	});
-
-	return {
-		destroy: () => {
-			stop();
-			movement.stop();
-		}
-	};
+	// Drive both transforms from the same progress. Motion's native timeline drops scaleY here.
+	return scroll(
+		(progress) => {
+			image.style.transform = `translateY(${14 - 28 * progress}px) scaleY(${1 + 0.08 * progress})`;
+		},
+		{ target: node, offset: ['start end', 'end start'] }
+	);
 }

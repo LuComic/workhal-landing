@@ -2,11 +2,11 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { ArrowRight, Check, MapPin, Send } from '@lucide/svelte';
-	import SiteFooter from '$lib/components/SiteFooter.svelte';
-	import SiteHeader from '$lib/components/SiteHeader.svelte';
-	import { entrance, textDecode } from '$lib/motion';
-	import { m } from '$lib/paraglide/messages.js';
-	import { getLocale, localizeHref } from '$lib/paraglide/runtime.js';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
+	import { entrance, textDecode } from '#lib/motion.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { tick } from 'svelte';
 
 	type ContactForm = {
@@ -24,7 +24,7 @@
 	} | null;
 
 	let { form }: { form: ContactForm } = $props();
-	let intent = $state(form?.values?.intent ?? form?.intent ?? 'question');
+	let intent = $derived(form?.values?.intent ?? form?.intent ?? 'question');
 	let submitting = $state(false);
 	const isWaitlist = $derived(intent === 'waitlist');
 
@@ -87,7 +87,7 @@
 <main id="top" class="inner-page">
 	<section class="contact-hero">
 		<div class="site-container contact-hero-grid">
-			<div class="contact-intro" use:textDecode>
+			<div class="contact-intro" {@attach textDecode}>
 				<h1 data-motion-text>
 					<span>{m.contact_title_line_one()}</span>
 					<span>{m.contact_title_line_two()}</span>
@@ -95,7 +95,11 @@
 				<p data-motion-fade>{m.contact_intro()}</p>
 			</div>
 
-			<div class="contact-form-panel" id="contact-form" use:entrance={{ delay: 0.08 }}>
+			<div
+				class="contact-form-panel"
+				id="contact-form"
+				{@attach (node) => entrance(node, { delay: 0.08 })}
+			>
 				{#if form?.success}
 					<div class="form-success" role="status" tabindex="-1">
 						<div class="form-success-icon"><Check size={30} /></div>
@@ -125,7 +129,7 @@
 
 					<form
 						method="POST"
-						use:enhance={() => {
+						{@attach enhance(() => {
 							submitting = true;
 							return async ({ update }) => {
 								await update();
@@ -133,13 +137,13 @@
 								await tick();
 								document.querySelector<HTMLElement>('.form-error-summary, .form-success')?.focus();
 							};
-						}}
+						})}
 					>
 						<fieldset class="intent-fieldset">
 							<legend>{m.contact_intent_legend()}</legend>
 							<div class="intent-options">
 								{#each intentions as option}
-									<label class:checked={intent === option.value} class="intent-option">
+									<label class={['intent-option', { checked: intent === option.value }]}>
 										<input type="radio" name="intent" value={option.value} bind:group={intent} />
 										<span class="intent-check" aria-hidden="true"><Check size={14} /></span>
 										<span>
@@ -152,7 +156,7 @@
 						</fieldset>
 
 						{#if !isWaitlist}
-							<div class:error={form?.errors?.name} class="form-field">
+							<div class={['form-field', { error: form?.errors?.name }]}>
 								<label for="name">
 									{m.contact_name_label()} <span>({m.contact_required()})</span>
 								</label>
@@ -172,7 +176,7 @@
 							</div>
 						{/if}
 
-						<div class:error={form?.errors?.email} class="form-field">
+						<div class={['form-field', { error: form?.errors?.email }]}>
 							<label for="email">
 								{m.contact_email_label()} <span>({m.contact_required()})</span>
 							</label>
@@ -212,7 +216,7 @@
 						{/if}
 
 						{#if !isWaitlist}
-							<div class:error={form?.errors?.message} class="form-field">
+							<div class={['form-field', { error: form?.errors?.message }]}>
 								<label for="message">
 									{m.contact_message_label()} <span>({m.contact_required()})</span>
 								</label>
@@ -264,13 +268,16 @@
 
 	<section class="business-help-section">
 		<div class="site-container business-help-grid">
-			<div class="business-help-intro" use:textDecode>
+			<div class="business-help-intro" {@attach textDecode}>
 				<div class="business-pin" data-motion-fade><MapPin size={25} /></div>
 				<h2 data-motion-text>{m.contact_business_title()}</h2>
 				<p data-motion-fade>{m.contact_business_description()}</p>
 			</div>
 
-			<div class="business-help-steps" use:entrance={{ staggerBy: 0.08, variant: 'card' }}>
+			<div
+				class="business-help-steps"
+				{@attach (node) => entrance(node, { staggerBy: 0.08, variant: 'card' })}
+			>
 				<article data-motion-item>
 					<span>01</span>
 					<div>
