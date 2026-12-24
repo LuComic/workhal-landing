@@ -33,31 +33,37 @@ export function entrance(node: HTMLElement, options: EntranceOptions = {}) {
 		if (clipped) item.style.clipPath = 'inset(0 0 20% 0)';
 	}
 
+	const controls: Array<ReturnType<typeof animate>> = [];
 	const stop = inView(
 		node,
 		() => {
 			targets.forEach((item, index) => {
 				const clipped = variant === 'card';
-				animate(
-					item,
-					{
-						opacity: 1,
-						y: 0,
-						scale: 1,
-						...(clipped ? { clipPath: 'inset(0 0 0% 0)' } : {})
-					},
-					{
-						duration: variant === 'card' ? 0.76 : 0.68,
-						delay: delay + index * staggerBy,
-						ease: editorialEase
-					}
+				controls.push(
+					animate(
+						item,
+						{
+							opacity: 1,
+							y: 0,
+							scale: 1,
+							...(clipped ? { clipPath: 'inset(0 0 0% 0)' } : {})
+						},
+						{
+							duration: variant === 'card' ? 0.76 : 0.68,
+							delay: delay + index * staggerBy,
+							ease: editorialEase
+						}
+					)
 				);
 			});
 		},
 		{ amount: 0.16, margin: '0px 0px -36px' }
 	);
 
-	return stop;
+	return () => {
+		stop();
+		controls.forEach((control) => control.stop());
+	};
 }
 
 type DecodeCharacter = {
@@ -345,10 +351,11 @@ export function screenshotReveal(node: HTMLElement, delay = 0) {
 	node.style.clipPath = 'inset(0 0 28% 0)';
 	node.style.transform = 'translateY(16px)';
 
+	let control: ReturnType<typeof animate> | undefined;
 	const stop = inView(
 		node,
 		() => {
-			animate(
+			control = animate(
 				node,
 				{
 					opacity: 1,
@@ -361,7 +368,10 @@ export function screenshotReveal(node: HTMLElement, delay = 0) {
 		{ amount: 0.18, margin: '0px 0px -32px' }
 	);
 
-	return stop;
+	return () => {
+		stop();
+		control?.stop();
+	};
 }
 
 export function chaosToClarity(node: HTMLElement) {
@@ -376,6 +386,7 @@ export function chaosToClarity(node: HTMLElement) {
 		guide.style.clipPath = 'inset(0 0 36% 0)';
 	}
 
+	const controls: Array<ReturnType<typeof animate>> = [];
 	const scrapStop = inView(
 		scrapStage ?? node,
 		() => {
@@ -386,14 +397,16 @@ export function chaosToClarity(node: HTMLElement) {
 			];
 
 			scraps.forEach((scrap, index) => {
-				animate(
-					scrap,
-					{ opacity: 1, ...arrivals[index] },
-					{
-						duration: 0.72,
-						delay: index * 0.07,
-						ease: livelyEase
-					}
+				controls.push(
+					animate(
+						scrap,
+						{ opacity: 1, ...arrivals[index] },
+						{
+							duration: 0.72,
+							delay: index * 0.07,
+							ease: livelyEase
+						}
+					)
 				);
 			});
 		},
@@ -404,18 +417,20 @@ export function chaosToClarity(node: HTMLElement) {
 		? inView(
 				guide,
 				() => {
-					animate(
-						guide,
-						{
-							opacity: 1,
-							clipPath: 'inset(0 0 0% 0)',
-							x: ['4%', '0%']
-						},
-						{
-							duration: 0.94,
-							delay: window.matchMedia('(max-width: 760px)').matches ? 0.08 : 0.48,
-							ease: editorialEase
-						}
+					controls.push(
+						animate(
+							guide,
+							{
+								opacity: 1,
+								clipPath: 'inset(0 0 0% 0)',
+								x: ['4%', '0%']
+							},
+							{
+								duration: 0.94,
+								delay: window.matchMedia('(max-width: 760px)').matches ? 0.08 : 0.48,
+								ease: editorialEase
+							}
+						)
 					);
 				},
 				{ amount: 0.22, margin: '0px 0px -48px' }
@@ -425,6 +440,7 @@ export function chaosToClarity(node: HTMLElement) {
 	return () => {
 		scrapStop();
 		guideStop();
+		controls.forEach((control) => control.stop());
 	};
 }
 
@@ -434,10 +450,16 @@ export function screenshotScroll(node: HTMLElement) {
 	if (!image) return;
 
 	// Drive both transforms from the same progress. Motion's native timeline drops scaleY here.
-	return scroll(
+	const stop = scroll(
 		(progress) => {
-			image.style.transform = `translateY(${14 - 28 * progress}px) scaleY(${1 + 0.08 * progress})`;
+			const clamped = Number.isFinite(progress) ? Math.min(1, Math.max(0, progress)) : 0;
+			image.style.transform = `translateY(${14 - 28 * clamped}px) scaleY(${1 + 0.08 * clamped})`;
 		},
 		{ target: node, offset: ['start end', 'end start'] }
 	);
+
+	return () => {
+		stop();
+		image.style.transform = '';
+	};
 }

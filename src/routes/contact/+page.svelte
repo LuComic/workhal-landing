@@ -8,22 +8,9 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { tick } from 'svelte';
+	import type { PageProps } from './$types';
 
-	type ContactForm = {
-		success?: boolean;
-		intent?: string;
-		values?: {
-			intent: string;
-			name: string;
-			email: string;
-			organization: string;
-			message: string;
-		};
-		errors?: { name?: boolean; email?: boolean; message?: boolean };
-		errorCode?: string;
-	} | null;
-
-	let { form }: { form: ContactForm } = $props();
+	let { form }: PageProps = $props();
 	let intent = $derived(form?.values?.intent ?? form?.intent ?? 'question');
 	let submitting = $state(false);
 	const isWaitlist = $derived(intent === 'waitlist');
@@ -132,8 +119,11 @@
 						{@attach enhance(() => {
 							submitting = true;
 							return async ({ update }) => {
-								await update();
-								submitting = false;
+								try {
+									await update();
+								} finally {
+									submitting = false;
+								}
 								await tick();
 								document.querySelector<HTMLElement>('.form-error-summary, .form-success')?.focus();
 							};

@@ -1,14 +1,21 @@
 import { afterEach, beforeEach, expect, mock, spyOn, test } from 'bun:test';
 
-mock.module('$app/env/private', () => ({
-	RESEND_API_KEY: 'test',
-	CONTACT_TO_EMAIL: 'team@example.com',
-	CONTACT_FROM_EMAIL: undefined
-}));
+function setEnv(overrides = {}) {
+	mock.module('$app/env/private', () => ({
+		RESEND_API_KEY: 'test',
+		CONTACT_TO_EMAIL: 'team@example.com',
+		CONTACT_FROM_EMAIL: undefined,
+		...overrides
+	}));
+}
+
+setEnv();
 const { actions } = await import('../src/routes/contact/+page.server.ts');
+const { variables } = await import('../src/env.ts');
 
 let send;
 beforeEach(() => {
+	setEnv();
 	send = spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 200 }));
 });
 afterEach(() => send.mockRestore());
@@ -83,6 +90,37 @@ test('preserves the form values when Resend rejects delivery', async () => {
 	const result = await submit(fields);
 	expect(result.status).toBe(503);
 	expect(result.data).toMatchObject({ errorCode: 'unavailable', values: fields });
+});
+
+test('falls back to the default sender when CONTACT_FROM_EMAIL is blank', async () => {
+	setEnv({ CONTACT_FROM_EMAIL: '   ' });
+	await submit({ message: 'Please arrange a demo.' });
+	const [, request] = send.mock.calls[0];
+	expect(JSON.parse(request.body).from).toBe('Workhal website <onboarding@resend.dev>');
+});
+
+test('returns unavailable when delivery env vars are blank or fetch throws', async () => {
+	setEnv({ RESEND_API_KEY: '   ' });
+	const fields = { intent: 'demo', message: 'Please arrange a demo.' };
+	const unconfigured = await submit(fields);
+	expect(unconfigured.status).toBe(503);
+	expect(unconfigured.data).toMatchObject({ errorCode: 'unavailable', values: fields });
+	expect(send).not.toHaveBeenCalled();
+
+	setEnv();
+	send.mockRejectedValueOnce(new TypeError('network down'));
+	const networkError = await submit(fields);
+	expect(networkError.status).toBe(503);
+	expect(networkError.data).toMatchObject({ errorCode: 'unavailable', values: fields });
+});
+
+test('env schema trims values and turns blank strings into undefined', () => {
+	expect(variables.CONTACT_FROM_EMAIL.schema['~standard'].validate('   ')).toEqual({
+		value: undefined
+	});
+	expect(variables.RESEND_API_KEY.schema['~standard'].validate('  re_123  ')).toEqual({
+		value: 're_123'
+	});
 });
 
 test('the honeypot still intercepts bots before validation', async () => {

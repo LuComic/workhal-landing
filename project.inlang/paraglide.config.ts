@@ -7,6 +7,10 @@ export default defineConfig({
 	// Switching layouts in one outdir can leave a running dev server with stale imports.
 	outputStructure: 'locale-modules',
 	strategy: ['url', 'cookie', 'preferredLanguage', 'baseLocale'],
+	routeStrategies: [
+		{ match: '/robots.txt', exclude: true },
+		{ match: '/sitemap.xml', exclude: true }
+	],
 	cookieMaxAge: 60 * 60 * 24 * 365,
 	urlPatterns: [
 		{

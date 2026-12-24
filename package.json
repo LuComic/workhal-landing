@@ -10,9 +10,9 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"prepare": "svelte-kit sync && paraglide-js compile",
-		"check": "bun run prepare && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "bun run prepare && svelte-check --tsconfig ./tsconfig.json --watch",
+		"prepare": "(svelte-kit sync && paraglide-js compile) || echo ''",
+		"check": "svelte-kit sync && paraglide-js compile && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && paraglide-js compile && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check .",
 		"format": "prettier --write ."
 	},

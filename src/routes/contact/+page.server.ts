@@ -45,15 +45,19 @@ export const actions = {
 		};
 
 		if (errors.name || errors.email || errors.message) {
-			return fail(400, { values, errors, errorCode: 'validation' });
+			return fail(400, { values, errors, errorCode: 'validation' as const });
 		}
 
 		if (!isWaitlist && isCallbackSpam(values.message)) {
 			return { success: true, intent: values.intent };
 		}
 
-		if (!env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) {
-			return fail(503, { values, errorCode: 'unavailable' });
+		const resendApiKey = env.RESEND_API_KEY?.trim();
+		const contactToEmail = env.CONTACT_TO_EMAIL?.trim();
+		const contactFromEmail = env.CONTACT_FROM_EMAIL?.trim();
+
+		if (!resendApiKey || !contactToEmail) {
+			return fail(503, { values, errorCode: 'unavailable' as const });
 		}
 
 		const intentLabels: Record<string, string> = {
@@ -86,24 +90,29 @@ export const actions = {
 					<p><strong>Workplace:</strong> ${escapeHtml(values.organization || 'Not provided')}</p>
 					<hr>
 					<p>${escapeHtml(values.message).replace(/\n/g, '<br>')}</p>`;
-		const response = await fetch('https://api.resend.com/emails', {
-			method: 'POST',
-			headers: {
-				Authorization: `Bearer ${env.RESEND_API_KEY}`,
-				'Content-Type': 'application/json'
-			},
-			body: JSON.stringify({
-				from: env.CONTACT_FROM_EMAIL ?? 'Workhal website <onboarding@resend.dev>',
-				to: [env.CONTACT_TO_EMAIL],
-				reply_to: values.email,
-				subject,
-				text: emailText.join('\n'),
-				html: emailHtml
-			})
-		});
+		let response: Response;
+		try {
+			response = await fetch('https://api.resend.com/emails', {
+				method: 'POST',
+				headers: {
+					Authorization: `Bearer ${resendApiKey}`,
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify({
+					from: contactFromEmail || 'Workhal website <onboarding@resend.dev>',
+					to: [contactToEmail],
+					reply_to: values.email,
+					subject,
+					text: emailText.join('\n'),
+					html: emailHtml
+				})
+			});
+		} catch {
+			return fail(503, { values, errorCode: 'unavailable' as const });
+		}
 
 		if (!response.ok) {
-			return fail(503, { values, errorCode: 'unavailable' });
+			return fail(503, { values, errorCode: 'unavailable' as const });
 		}
 
 		return { success: true, intent: values.intent };
