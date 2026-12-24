@@ -105,9 +105,9 @@
 								? m.contact_waitlist_success_description()
 								: m.contact_success_description()}
 						</p>
-						<a data-slot="button" class="button button-outline" href={contactHref}
-							>{m.contact_success_action()}</a
-						>
+						<a data-slot="button" class="button button-outline" href={contactHref}>
+							{m.contact_success_action()}
+						</a>
 					</div>
 				{:else}
 					<div class="contact-form-heading">
@@ -153,9 +153,9 @@
 
 						{#if !isWaitlist}
 							<div class:error={form?.errors?.name} class="form-field">
-								<label for="name"
-									>{m.contact_name_label()} <span>({m.contact_required()})</span></label
-								>
+								<label for="name">
+									{m.contact_name_label()} <span>({m.contact_required()})</span>
+								</label>
 								{#if form?.errors?.name}<p class="field-error" id="name-error">
 										{m.contact_error_name()}
 									</p>{/if}
@@ -173,9 +173,9 @@
 						{/if}
 
 						<div class:error={form?.errors?.email} class="form-field">
-							<label for="email"
-								>{m.contact_email_label()} <span>({m.contact_required()})</span></label
-							>
+							<label for="email">
+								{m.contact_email_label()} <span>({m.contact_required()})</span>
+							</label>
 							{#if form?.errors?.email}<p class="field-error" id="email-error">
 									{m.contact_error_email()}
 								</p>{/if}
@@ -196,9 +196,9 @@
 
 						{#if intent === 'demo' || intent === 'setup'}
 							<div class="form-field">
-								<label for="organization"
-									>{m.contact_company_label()} <span>({m.contact_optional()})</span></label
-								>
+								<label for="organization">
+									{m.contact_company_label()} <span>({m.contact_optional()})</span>
+								</label>
 								<p class="field-hint" id="organization-hint">{m.contact_company_hint()}</p>
 								<input
 									id="organization"
@@ -213,9 +213,9 @@
 
 						{#if !isWaitlist}
 							<div class:error={form?.errors?.message} class="form-field">
-								<label for="message"
-									>{m.contact_message_label()} <span>({m.contact_required()})</span></label
-								>
+								<label for="message">
+									{m.contact_message_label()} <span>({m.contact_required()})</span>
+								</label>
 								<p class="field-hint" id="message-hint">{m.contact_message_hint()}</p>
 								{#if form?.errors?.message}<p class="field-error" id="message-error">
 										{m.contact_error_message()}

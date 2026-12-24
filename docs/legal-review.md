@@ -22,6 +22,7 @@ Both /tos and /privacy localize to /en/... or /et/...; footer, language switcher
 and sitemap include the new terms route.
 
 Sources checked on 29 September 2026:
+
 - https://europa.eu/youreurope/business/governance-and-sustainability/digital-and-data-compliance/data-protection-gdpr/index_en.htm
 - https://www.edpb.europa.eu/system/files/2022-04/fr_2021-09_decisionpublic.pdf
 - https://www.w3.org/WAI/tutorials/page-structure/

@@ -230,15 +230,20 @@
 						{m.hero_primary_action()}
 						<ArrowRight data-icon="inline-end" size={18} />
 					</a>
-					<a data-slot="button" class="button button-outline" href="#difference"
-						>{m.hero_secondary_action()}</a
-					>
+					<a data-slot="button" class="button button-outline" href="#difference">
+						{m.hero_secondary_action()}
+					</a>
 				</div>
 			</div>
 			<div class="hero-facts" aria-label={m.workhal_highlights()} use:textDecode>
-				<a target="_blank" href="https://app.workhal.com/en/join" class="hero-beta" data-motion-fade
-					>{m.hero_beta_label()}</a
+				<a
+					target="_blank"
+					href="https://app.workhal.com/en/join"
+					class="hero-beta"
+					data-motion-fade
 				>
+					{m.hero_beta_label()}
+				</a>
 				<span data-motion-fade><Check size={16} /> {m.highlight_no_account()}</span>
 				<span data-motion-fade><Check size={16} /> {m.highlight_controlled_publishing()}</span>
 				<span data-motion-fade><Check size={16} /> {m.highlight_shared_devices()}</span>
@@ -402,11 +407,12 @@
 						<article class={`feature-story-card feature-tone-${feature.tone}`}>
 							<div class="feature-story-copy">
 								<div class="feature-story-meta">
-									<span
-										>{String(index + 1).padStart(2, '0')} / {String(
-											productFeatures.length
-										).padStart(2, '0')}</span
-									>
+									<span>
+										{String(index + 1).padStart(2, '0')} / {String(productFeatures.length).padStart(
+											2,
+											'0'
+										)}
+									</span>
 									<span><Icon size={19} /> {feature.label}</span>
 								</div>
 								<h3>{feature.title}</h3>
@@ -547,9 +553,10 @@
 		<div class="site-container final-inner" use:entrance use:textDecode>
 			<h2 data-motion-text>{m.cta_title()}</h2>
 			<p data-motion-fade>{m.cta_description()}</p>
-			<a data-motion-item data-slot="button" class="button button-light" href="#product"
-				>{m.cta_action()} <ArrowRight data-icon="inline-end" size={18} /></a
-			>
+			<a data-motion-item data-slot="button" class="button button-light" href="#product">
+				{m.cta_action()}
+				<ArrowRight data-icon="inline-end" size={18} />
+			</a>
 		</div>
 	</section>
 </main>

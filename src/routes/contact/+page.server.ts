@@ -1,6 +1,7 @@
 import { env } from '$env/dynamic/private';
 import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
+import { isCallbackSpam } from './spam.server';
 
 const allowedIntents = new Set(['waitlist', 'question', 'demo', 'setup']);
 
@@ -45,6 +46,10 @@ export const actions = {
 
 		if (errors.name || errors.email || errors.message) {
 			return fail(400, { values, errors, errorCode: 'validation' });
+		}
+
+		if (!isWaitlist && isCallbackSpam(values.message)) {
+			return { success: true, intent: values.intent };
 		}
 
 		if (!env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) {

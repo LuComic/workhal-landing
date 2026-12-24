@@ -51,8 +51,9 @@
 
 		<nav class="desktop-nav" aria-label={m.main_navigation()}>
 			{#each links as link}
-				<a data-slot="button" class="button button-ghost button-sm" href={link.href}>{link.label}</a
-				>
+				<a data-slot="button" class="button button-ghost button-sm" href={link.href}>
+					{link.label}
+				</a>
 			{/each}
 		</nav>
 
@@ -65,8 +66,10 @@
 					aria-label={m.language_estonian()}
 					aria-current={locale === 'et' ? 'page' : undefined}
 					data-sveltekit-reload
-					onclick={(event) => changeLocale(event, 'et')}>ET</a
+					onclick={(event) => changeLocale(event, 'et')}
 				>
+					ET
+				</a>
 				<span aria-hidden="true">/</span>
 				<a
 					href={localeHref('en')}
@@ -75,8 +78,10 @@
 					aria-label={m.language_english()}
 					aria-current={locale === 'en' ? 'page' : undefined}
 					data-sveltekit-reload
-					onclick={(event) => changeLocale(event, 'en')}>EN</a
+					onclick={(event) => changeLocale(event, 'en')}
 				>
+					EN
+				</a>
 			</nav>
 			<a data-slot="button" class="button button-primary header-cta" href={contactHref}>
 				<span class="header-cta-full">{m.nav_contact()}</span>
@@ -100,9 +105,9 @@
 	{#if mobileOpen}
 		<nav class="mobile-nav" aria-label={m.mobile_navigation()}>
 			{#each links as link}
-				<a data-slot="button" class="button button-ghost" href={link.href} onclick={closeMobile}
-					>{link.label}</a
-				>
+				<a data-slot="button" class="button button-ghost" href={link.href} onclick={closeMobile}>
+					{link.label}
+				</a>
 			{/each}
 			<div class="mobile-locale-switcher" role="group" aria-label={m.language_navigation()}>
 				<a
@@ -111,16 +116,20 @@
 					lang="et"
 					aria-current={locale === 'et' ? 'page' : undefined}
 					data-sveltekit-reload
-					onclick={(event) => changeLocale(event, 'et')}>ET</a
+					onclick={(event) => changeLocale(event, 'et')}
 				>
+					ET
+				</a>
 				<a
 					href={localeHref('en')}
 					hreflang="en"
 					lang="en"
 					aria-current={locale === 'en' ? 'page' : undefined}
 					data-sveltekit-reload
-					onclick={(event) => changeLocale(event, 'en')}>EN</a
+					onclick={(event) => changeLocale(event, 'en')}
 				>
+					EN
+				</a>
 			</div>
 			<a data-slot="button" class="button button-primary" href={contactHref} onclick={closeMobile}>
 				{m.nav_contact()}

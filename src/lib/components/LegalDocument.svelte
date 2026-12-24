@@ -56,9 +56,9 @@
 				<ol class="grid gap-3 sm:grid-cols-2">
 					{#each document.sections as section, index}
 						<li>
-							<a class="text-sm underline underline-offset-4" href={`#${section.id}`}
-								>{index + 1}. {section.title}</a
-							>
+							<a class="text-sm underline underline-offset-4" href={`#${section.id}`}>
+								{index + 1}. {section.title}
+							</a>
 						</li>
 					{/each}
 				</ol>

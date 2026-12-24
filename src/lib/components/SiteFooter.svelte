@@ -25,8 +25,9 @@
 		<p>{m.footer_tagline()}</p>
 		<nav aria-label={m.footer_navigation()} class="flex flex-wrap gap-1">
 			{#each footerLinks as link}
-				<a data-slot="button" class="button button-ghost button-sm" href={link.href}>{link.label}</a
-				>
+				<a data-slot="button" class="button button-ghost button-sm" href={link.href}>
+					{link.label}
+				</a>
 			{/each}
 		</nav>
 	</div>
