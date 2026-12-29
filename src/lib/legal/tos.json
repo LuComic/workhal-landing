@@ -2,7 +2,7 @@
 	"en": {
 		"title": "Terms of service",
 		"updated": "Last updated 29 September 2026",
-		"intro": "The rules for using Workhal’s workplace portal and beta service.",
+		"intro": "The rules for using Workhal’s workplace portal and service.",
 		"sections": [
 			{
 				"id": "section-1",
@@ -16,8 +16,8 @@
 			},
 			{
 				"id": "section-3",
-				"title": "Beta access and availability",
-				"body": "Workhal is currently a beta service. Access to creating or managing organizations may be limited to approved testers, and approval may be withdrawn. Features, limits and availability may change; errors, interruptions and data loss are possible. Keep independent copies of essential records and a fallback process for shifts and critical instructions. There is no uptime or support-response guarantee unless separately agreed. Beta access does not guarantee future access or a particular feature."
+				"title": "Service access and availability",
+				"body": "Features, limits and availability may change over time, and occasional errors or interruptions are possible. Keep independent copies of essential records and a fallback process for shifts and critical instructions. There is no uptime or support-response guarantee unless separately agreed."
 			},
 			{
 				"id": "section-4",
@@ -57,17 +57,17 @@
 			{
 				"id": "section-11",
 				"title": "Fees and changes to commercial terms",
-				"body": "Any fees, payment obligations, service limits and cancellation terms must be disclosed and agreed before they apply. A request for a demo, waitlist place or beta account does not by itself authorize a charge. If paid plans or paid setup assistance are introduced, their terms will be provided separately before purchase; we will not silently convert a free beta into a paid subscription."
+				"body": "Any fees, payment obligations, service limits and cancellation terms must be disclosed and agreed before they apply. A request for a demo or setup assistance does not by itself authorize a charge. If paid plans or paid setup assistance are introduced, their terms will be provided separately before purchase; we will not silently convert free access into a paid subscription."
 			},
 			{
 				"id": "section-12",
 				"title": "Suspension, leaving and deletion",
-				"body": "You may stop using Workhal at any time. Contact your workplace owner about membership and content, and contact us about closing your account or requesting data. We may restrict or suspend access for a material breach, security risk, legal requirement or ending the beta, and give notice and an opportunity to resolve issues where reasonably possible. Urgent security or legal situations may require immediate action. Before leaving, arrange copies of records you are entitled to keep. Deactivation, profile removal, account deletion and workplace deletion are distinct; none should be assumed to delete every organizational record or backup."
+				"body": "You may stop using Workhal at any time. Contact your workplace owner about membership and content, and contact us about closing your account or requesting data. We may restrict or suspend access for a material breach, security risk, legal requirement or discontinuation of the service, and give notice and an opportunity to resolve issues where reasonably possible. Urgent security or legal situations may require immediate action. Before leaving, arrange copies of records you are entitled to keep. Deactivation, profile removal, account deletion and workplace deletion are distinct; none should be assumed to delete every organizational record or backup."
 			},
 			{
 				"id": "section-13",
 				"title": "Warranties and liability",
-				"body": "To the extent permitted by applicable law, the beta is provided as available without a promise that it will be uninterrupted, error-free or fit for a particular purpose. To that same extent, Workhal is not responsible for indirect losses or lost profits resulting from use of the service. Nothing in these terms excludes liability or remedies that cannot lawfully be excluded, including mandatory consumer rights, liability for fraud or intentional misconduct, or applicable data-protection rights. Any separately agreed service commitments remain effective."
+				"body": "To the extent permitted by applicable law, Workhal is provided as available without a promise that it will be uninterrupted, error-free or fit for a particular purpose. To that same extent, Workhal is not responsible for indirect losses or lost profits resulting from use of the service. Nothing in these terms excludes liability or remedies that cannot lawfully be excluded, including mandatory consumer rights, liability for fraud or intentional misconduct, or applicable data-protection rights. Any separately agreed service commitments remain effective."
 			},
 			{
 				"id": "section-14",
@@ -84,7 +84,7 @@
 	"et": {
 		"title": "Kasutustingimused",
 		"updated": "Viimati uuendatud 29. septembril 2026",
-		"intro": "Workhali töökoha portaali ja beetaversiooni kasutamise tingimused.",
+		"intro": "Workhali töökoha portaali ja teenuse kasutamise tingimused.",
 		"sections": [
 			{
 				"id": "section-1",
@@ -98,8 +98,8 @@
 			},
 			{
 				"id": "section-3",
-				"title": "Beetaversioon ja kättesaadavus",
-				"body": "Workhal on praegu beetaversioon. Organisatsiooni loomine ja haldamine võib olla lubatud ainult heakskiidetud testijatele ning heakskiidu võib tagasi võtta. Funktsioonid, piirangud ja kättesaadavus võivad muutuda; võimalikud on vead, katkestused ja andmekadu. Hoia olulistest andmetest sõltumatuid koopiaid ning varuplaani graafikute ja kriitiliste juhiste jaoks. Kui pole eraldi kokku lepitud, ei tagata kindlat tööaega ega toe vastamisaega. Beetaversiooni ligipääs ei taga tulevast ligipääsu ega konkreetset funktsiooni."
+				"title": "Teenuse ligipääs ja kättesaadavus",
+				"body": "Funktsioonid, piirangud ja kättesaadavus võivad ajas muutuda ning aeg-ajalt võib esineda vigu või katkestusi. Hoia olulistest andmetest sõltumatuid koopiaid ning varuplaani graafikute ja kriitiliste juhiste jaoks. Kui pole eraldi kokku lepitud, ei tagata kindlat tööaega ega toe vastamisaega."
 			},
 			{
 				"id": "section-4",
@@ -139,17 +139,17 @@
 			{
 				"id": "section-11",
 				"title": "Tasud ja äriliste tingimuste muutmine",
-				"body": "Tasud, maksekohustused, teenusepiirangud ja lõpetamistingimused tuleb avaldada ning kokku leppida enne nende rakendumist. Demo, ootenimekirja koha või beetakonto taotlus ei anna iseenesest luba tasu võtta. Tasuliste pakettide või seadistusabi lisamisel esitatakse tingimused enne ostu eraldi; tasuta beetaversiooni ei muudeta märkamatult tasuliseks tellimuseks."
+				"body": "Tasud, maksekohustused, teenusepiirangud ja lõpetamistingimused tuleb avaldada ning kokku leppida enne nende rakendumist. Demo või seadistusabi päring ei anna iseenesest luba tasu võtta. Tasuliste pakettide või tasulise seadistusabi lisamisel esitatakse tingimused enne ostu eraldi; tasuta kasutust ei muudeta märkamatult tasuliseks tellimuseks."
 			},
 			{
 				"id": "section-12",
 				"title": "Peatamine, lahkumine ja kustutamine",
-				"body": "Võid Workhali kasutamise igal ajal lõpetada. Liikmesuse ja sisu kohta pöördu töökoha omaniku, konto sulgemise või andmetaotluse kohta meie poole. Võime ligipääsu piirata või peatada olulise rikkumise, turvariski, seadusest tuleneva nõude või beetaversiooni lõppemise korral ning mõistliku võimaluse korral teavitame ja anname võimaluse probleem lahendada. Kiire turva- või õiguslik olukord võib nõuda kohest tegutsemist. Enne lahkumist korralda nende andmete koopiad, mida sul on õigus säilitada. Deaktiveerimine, profiili eemaldamine, konto ja töökoha kustutamine on erinevad toimingud ega tähenda automaatselt kõigi organisatsiooniandmete või varukoopiate kustutamist."
+				"body": "Võid Workhali kasutamise igal ajal lõpetada. Liikmesuse ja sisu kohta pöördu töökoha omaniku, konto sulgemise või andmetaotluse kohta meie poole. Võime ligipääsu piirata või peatada olulise rikkumise, turvariski, seadusest tuleneva nõude või teenuse lõpetamise korral ning mõistliku võimaluse korral teavitame ja anname võimaluse probleem lahendada. Kiire turva- või õiguslik olukord võib nõuda kohest tegutsemist. Enne lahkumist korralda nende andmete koopiad, mida sul on õigus säilitada. Deaktiveerimine, profiili eemaldamine, konto ja töökoha kustutamine on erinevad toimingud ega tähenda automaatselt kõigi organisatsiooniandmete või varukoopiate kustutamist."
 			},
 			{
 				"id": "section-13",
 				"title": "Garantiid ja vastutus",
-				"body": "Kohalduva õigusega lubatud ulatuses pakutakse beetaversiooni olemasoleval kujul, lubamata katkestusteta või veavaba tööd ega sobivust kindlaks eesmärgiks. Samas ulatuses ei vastuta Workhal kasutamisest tuleneva kaudse kahju ega saamata jäänud tulu eest. Tingimused ei välista vastutust ega õiguskaitsevahendeid, mida seadus ei luba välistada, sealhulgas kohustuslikke tarbijaõigusi, vastutust pettuse või tahtliku rikkumise eest ega andmekaitseõigusi. Eraldi kokkulepitud teenusekohustused jäävad kehtima."
+				"body": "Kohalduva õigusega lubatud ulatuses pakutakse Workhali olemasoleval kujul, lubamata katkestusteta või veavaba tööd ega sobivust kindlaks eesmärgiks. Samas ulatuses ei vastuta Workhal kasutamisest tuleneva kaudse kahju ega saamata jäänud tulu eest. Tingimused ei välista vastutust ega õiguskaitsevahendeid, mida seadus ei luba välistada, sealhulgas kohustuslikke tarbijaõigusi, vastutust pettuse või tahtliku rikkumise eest ega andmekaitseõigusi. Eraldi kokkulepitud teenusekohustused jäävad kehtima."
 			},
 			{
 				"id": "section-14",

@@ -13,6 +13,7 @@
 	const homeHref = localizeHref('/', { locale });
 	const aboutHref = localizeHref('/about', { locale });
 	const contactHref = localizeHref('/contact', { locale });
+	const appHref = `https://app.workhal.com/${locale}`;
 
 	const links = [
 		{ href: `${homeHref}#product`, label: m.nav_product() },
@@ -87,9 +88,9 @@
 					EN
 				</a>
 			</nav>
-			<a data-slot="button" class="button button-primary header-cta" href={contactHref}>
-				<span class="header-cta-full">{m.nav_contact()}</span>
-				<span class="header-cta-short" aria-hidden="true">{m.contact_short()}</span>
+			<a data-slot="button" class="button button-primary header-cta" href={appHref}>
+				<span class="header-cta-full">{m.start_using()}</span>
+				<span class="header-cta-short">{m.start_using_short()}</span>
 				<ArrowRight data-icon="inline-end" size={17} />
 			</a>
 		</div>
@@ -135,8 +136,8 @@
 					EN
 				</a>
 			</div>
-			<a data-slot="button" class="button button-primary" href={contactHref} onclick={closeMobile}>
-				{m.nav_contact()}
+			<a data-slot="button" class="button button-primary" href={appHref} onclick={closeMobile}>
+				{m.start_using()}
 				<ArrowRight data-icon="inline-end" size={17} />
 			</a>
 		</nav>

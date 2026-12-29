@@ -7,7 +7,7 @@
 			{
 				"id": "section-1",
 				"title": "Who is responsible",
-				"body": "Workhal is operated by Lukas Jääger. For privacy requests, contact lukasjaager@gmail.com. This policy covers workhal.com, app.workhal.com, enquiries and the beta waitlist. Lukas is the controller for website enquiries, account administration, service security and communications. Your employer or other workplace operator normally determines why employee and workplace information is used and is the controller for that information; Workhal processes it on that organization’s instructions. Ask your workplace administrator about its own purposes, legal basis and retention rules. A separate data-processing agreement is needed where required by law; this policy does not replace it."
+				"body": "Workhal is operated by Lukas Jääger. For privacy requests, contact lukasjaager@gmail.com. This policy covers workhal.com, app.workhal.com and website enquiries. Lukas is the controller for website enquiries, account administration, service security and communications. Your employer or other workplace operator normally determines why employee and workplace information is used and is the controller for that information; Workhal processes it on that organization’s instructions. Ask your workplace administrator about its own purposes, legal basis and retention rules. A separate data-processing agreement is needed where required by law; this policy does not replace it."
 			},
 			{
 				"id": "section-2",
@@ -22,7 +22,7 @@
 			{
 				"id": "section-4",
 				"title": "Why information is used",
-				"body": "We use information to operate accounts and workplaces, authenticate access, display content and schedules, deliver invitations and notifications, process approved shift trades, respond to requests and prevent misuse. Contractual necessity applies to providing services you request as a contracting user. Legitimate interests apply to reliable operation, security and responding to ordinary enquiries, balanced against your rights. Legal obligations apply when we must retain or disclose information by law. Waitlist and optional update emails are based on your consent; you can withdraw it by email. Your workplace determines the legal basis for its employment-related processing."
+				"body": "We use information to operate accounts and workplaces, authenticate access, display content and schedules, deliver invitations and notifications, process approved shift trades, respond to requests and prevent misuse. Contractual necessity applies to providing services you request as a contracting user. Legitimate interests apply to reliable operation, security and responding to ordinary enquiries, balanced against your rights. Legal obligations apply when we must retain or disclose information by law. Optional update emails are based on your consent; you can withdraw it by email. Your workplace determines the legal basis for its employment-related processing."
 			},
 			{
 				"id": "section-5",
@@ -32,7 +32,7 @@
 			{
 				"id": "section-6",
 				"title": "Service providers and integrations",
-				"body": "We use Vercel for web hosting, Clerk for authentication, accounts, organizations and invitations, Convex for application functions, database and file storage, and Resend for delivery of website contact and waitlist messages. The receiving email provider processes correspondence; messages sent to our Gmail address are handled by Google. Deputy processes integration data when a workplace connects it. These providers receive information needed for their functions and may process some service and security information under their own policies. We may disclose information when legally required or to protect rights and service security. We do not sell personal information."
+				"body": "We use Vercel for web hosting, Clerk for authentication, accounts, organizations and invitations, Convex for application functions, database and file storage, and Resend for delivery of website contact messages. The receiving email provider processes correspondence; messages sent to our Gmail address are handled by Google. Deputy processes integration data when a workplace connects it. These providers receive information needed for their functions and may process some service and security information under their own policies. We may disclose information when legally required or to protect rights and service security. We do not sell personal information."
 			},
 			{
 				"id": "section-7",
@@ -47,7 +47,7 @@
 			{
 				"id": "section-9",
 				"title": "Retention and deletion",
-				"body": "Account and workplace information is retained while needed to operate the service and for the workplace’s instructed purposes. Deactivating an employee removes access but preserves the workplace profile and historical links; it does not delete the global Clerk account. Removing a profile and deleting an account are different actions. Some history or workplace content may remain where needed for organizational records or legal claims. Temporary worker-note lines expire 24 hours after the last relevant save; lines marked with ! remain until edited or deleted. Enquiries are retained as needed to reply and follow up, and waitlist details until withdrawal or the list is no longer needed. Backups and provider logs may persist according to their applicable retention cycles. Contact us to arrange deletion or obtain the retention information relevant to your request."
+				"body": "Account and workplace information is retained while needed to operate the service and for the workplace’s instructed purposes. Deactivating an employee removes access but preserves the workplace profile and historical links; it does not delete the global Clerk account. Removing a profile and deleting an account are different actions. Some history or workplace content may remain where needed for organizational records or legal claims. Temporary worker-note lines expire 24 hours after the last relevant save; lines marked with ! remain until edited or deleted. Enquiries are retained as needed to reply and follow up. Backups and provider logs may persist according to their applicable retention cycles. Contact us to arrange deletion or obtain the retention information relevant to your request."
 			},
 			{
 				"id": "section-10",
@@ -74,7 +74,7 @@
 			{
 				"id": "section-1",
 				"title": "Kes vastutab",
-				"body": "Workhali haldab Lukas Jääger. Privaatsusküsimustes kirjuta aadressile lukasjaager@gmail.com. See poliitika hõlmab veebilehti workhal.com ja app.workhal.com, päringuid ning beetaversiooni ootenimekirja. Lukas vastutab veebipäringute, kontohalduse, teenuse turvalisuse ja suhtluse andmetöötluse eest. Töötajate ja töökoha andmete kasutamise eesmärgid määrab üldjuhul tööandja või muu töökoha haldaja, kes on nende andmete vastutav töötleja; Workhal töötleb neid organisatsiooni juhiste alusel. Töökoha eesmärkide, õigusliku aluse ja säilitamise kohta küsi administraatorilt. Seaduses nõutud juhtudel on vaja eraldi andmetöötluslepingut; see poliitika seda ei asenda."
+				"body": "Workhali haldab Lukas Jääger. Privaatsusküsimustes kirjuta aadressile lukasjaager@gmail.com. See poliitika hõlmab veebilehti workhal.com ja app.workhal.com ning päringuid. Lukas vastutab veebipäringute, kontohalduse, teenuse turvalisuse ja suhtluse andmetöötluse eest. Töötajate ja töökoha andmete kasutamise eesmärgid määrab üldjuhul tööandja või muu töökoha haldaja, kes on nende andmete vastutav töötleja; Workhal töötleb neid organisatsiooni juhiste alusel. Töökoha eesmärkide, õigusliku aluse ja säilitamise kohta küsi administraatorilt. Seaduses nõutud juhtudel on vaja eraldi andmetöötluslepingut; see poliitika seda ei asenda."
 			},
 			{
 				"id": "section-2",
@@ -89,7 +89,7 @@
 			{
 				"id": "section-4",
 				"title": "Eesmärgid ja õiguslik alus",
-				"body": "Kasutame andmeid kontode ja töökohtade toimimiseks, ligipääsu kontrolliks, sisu ja graafikute kuvamiseks, kutsete ja teavituste edastamiseks, kinnitatud vahetuste töötlemiseks, päringutele vastamiseks ning väärkasutuse ennetamiseks. Lepingu täitmine on aluseks lepingulise kasutaja tellitud teenusele. Teenuse töökindluse, turvalisuse ja tavapärastele päringutele vastamise aluseks on õigustatud huvi, mida kaalutakse sinu õiguste suhtes. Seadusest tulenev kohustus kehtib kohustusliku säilitamise või avaldamise korral. Ootenimekirja ja vabatahtlike uudiste saatmine põhineb nõusolekul, mille saab e-posti teel tagasi võtta. Tööalase andmetöötluse aluse määrab sinu töökoht."
+				"body": "Kasutame andmeid kontode ja töökohtade toimimiseks, ligipääsu kontrolliks, sisu ja graafikute kuvamiseks, kutsete ja teavituste edastamiseks, kinnitatud vahetuste töötlemiseks, päringutele vastamiseks ning väärkasutuse ennetamiseks. Lepingu täitmine on aluseks lepingulise kasutaja tellitud teenusele. Teenuse töökindluse, turvalisuse ja tavapärastele päringutele vastamise aluseks on õigustatud huvi, mida kaalutakse sinu õiguste suhtes. Seadusest tulenev kohustus kehtib kohustusliku säilitamise või avaldamise korral. Vabatahtlike uudiste saatmine põhineb nõusolekul, mille saab e-posti teel tagasi võtta. Tööalase andmetöötluse aluse määrab sinu töökoht."
 			},
 			{
 				"id": "section-5",
@@ -99,7 +99,7 @@
 			{
 				"id": "section-6",
 				"title": "Teenusepakkujad ja ühendused",
-				"body": "Kasutame Vercelit veebimajutuseks, Clerki autentimiseks, kontodeks, organisatsioonideks ja kutseteks, Convexit rakenduse loogikaks, andmebaasiks ja failide hoidmiseks ning Resendi veebipäringute ja ootenimekirja sõnumite edastamiseks. Kirjavahetust töötleb ka saaja e-posti teenusepakkuja; meie Gmaili aadressile saadetud kirju töötleb Google. Deputy töötleb ühenduse andmeid, kui töökoht selle aktiveerib. Pakkujad saavad oma ülesannete täitmiseks vajalikud andmed ning võivad töödelda teenuse- ja turvaandmeid oma tingimuste alusel. Võime andmeid avaldada seadusest tulenevalt või õiguste ja turvalisuse kaitseks. Me ei müü isikuandmeid."
+				"body": "Kasutame Vercelit veebimajutuseks, Clerki autentimiseks, kontodeks, organisatsioonideks ja kutseteks, Convexit rakenduse loogikaks, andmebaasiks ja failide hoidmiseks ning Resendi veebipäringute edastamiseks. Kirjavahetust töötleb ka saaja e-posti teenusepakkuja; meie Gmaili aadressile saadetud kirju töötleb Google. Deputy töötleb ühenduse andmeid, kui töökoht selle aktiveerib. Pakkujad saavad oma ülesannete täitmiseks vajalikud andmed ning võivad töödelda teenuse- ja turvaandmeid oma tingimuste alusel. Võime andmeid avaldada seadusest tulenevalt või õiguste ja turvalisuse kaitseks. Me ei müü isikuandmeid."
 			},
 			{
 				"id": "section-7",
@@ -114,7 +114,7 @@
 			{
 				"id": "section-9",
 				"title": "Säilitamine ja kustutamine",
-				"body": "Konto- ja töökohaandmeid säilitatakse teenuse toimimiseks ja töökoha juhiste täitmiseks vajaliku aja jooksul. Töötaja deaktiveerimine eemaldab ligipääsu, kuid säilitab profiili ja ajaloolised seosed ega kustuta üldist Clerki kontot. Profiili eemaldamine ja konto kustutamine on eri toimingud. Organisatsiooni dokumentide või õigusnõuete jaoks võib osa ajaloost ja sisust säilida. Ajutised töötajamärkmete read aeguvad 24 tundi pärast viimast asjakohast salvestamist; märgiga ! read säilivad muutmise või kustutamiseni. Päringuid säilitatakse vastamiseks ja järeltegevuseks vajaliku aja ning ootenimekirja andmeid eemaldamise taotluse või nimekirja vajaduse lõppemiseni. Varukoopiad ja pakkujate logid võivad säilida vastavate säilitustsüklite järgi. Kustutamiseks või täpse säilitusinfo saamiseks võta ühendust."
+				"body": "Konto- ja töökohaandmeid säilitatakse teenuse toimimiseks ja töökoha juhiste täitmiseks vajaliku aja jooksul. Töötaja deaktiveerimine eemaldab ligipääsu, kuid säilitab profiili ja ajaloolised seosed ega kustuta üldist Clerki kontot. Profiili eemaldamine ja konto kustutamine on eri toimingud. Organisatsiooni dokumentide või õigusnõuete jaoks võib osa ajaloost ja sisust säilida. Ajutised töötajamärkmete read aeguvad 24 tundi pärast viimast asjakohast salvestamist; märgiga ! read säilivad muutmise või kustutamiseni. Päringuid säilitatakse vastamiseks ja järeltegevuseks vajaliku aja. Varukoopiad ja pakkujate logid võivad säilida vastavate säilitustsüklite järgi. Kustutamiseks või täpse säilitusinfo saamiseks võta ühendust."
 			},
 			{
 				"id": "section-10",

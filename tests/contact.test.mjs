@@ -65,12 +65,15 @@ test.each([
 	expect(JSON.parse(options.body).text).toEndWith(message);
 });
 
-test('waitlist still accepts an email alone', async () => {
-	expect(await submit({ intent: 'waitlist', name: '' })).toEqual({
-		success: true,
-		intent: 'waitlist'
+test('unknown intents fall back to question and require name and message', async () => {
+	const result = await submit({ intent: 'waitlist', name: '' });
+	expect(result.status).toBe(400);
+	expect(result.data).toMatchObject({
+		errorCode: 'validation',
+		values: { intent: 'question' },
+		errors: { name: true, message: true }
 	});
-	expect(send).toHaveBeenCalledTimes(1);
+	expect(send).not.toHaveBeenCalled();
 });
 
 test('uses the private delivery settings and the default sender', async () => {

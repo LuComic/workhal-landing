@@ -13,7 +13,6 @@
 	let { form }: PageProps = $props();
 	let intent = $derived(form?.values?.intent ?? form?.intent ?? 'question');
 	let submitting = $state(false);
-	const isWaitlist = $derived(intent === 'waitlist');
 
 	const locale = getLocale();
 	const canonicalUrl = $derived(new URL(page.url.pathname, page.url.origin).href);
@@ -41,11 +40,6 @@
 			value: 'setup',
 			title: m.contact_intent_setup_title(),
 			description: m.contact_intent_setup_description()
-		},
-		{
-			value: 'waitlist',
-			title: m.contact_intent_waitlist_title(),
-			description: m.contact_intent_waitlist_description()
 		}
 	];
 
@@ -90,12 +84,8 @@
 				{#if form?.success}
 					<div class="form-success" role="status" tabindex="-1">
 						<div class="form-success-icon"><Check size={30} /></div>
-						<h2>{isWaitlist ? m.contact_waitlist_success_title() : m.contact_success_title()}</h2>
-						<p>
-							{isWaitlist
-								? m.contact_waitlist_success_description()
-								: m.contact_success_description()}
-						</p>
+						<h2>{m.contact_success_title()}</h2>
+						<p>{m.contact_success_description()}</p>
 						<a data-slot="button" class="button button-outline" href={contactHref}>
 							{m.contact_success_action()}
 						</a>
@@ -145,26 +135,24 @@
 							</div>
 						</fieldset>
 
-						{#if !isWaitlist}
-							<div class={['form-field', { error: form?.errors?.name }]}>
-								<label for="name">
-									{m.contact_name_label()} <span>({m.contact_required()})</span>
-								</label>
-								{#if form?.errors?.name}<p class="field-error" id="name-error">
-										{m.contact_error_name()}
-									</p>{/if}
-								<input
-									id="name"
-									name="name"
-									type="text"
-									autocomplete="name"
-									value={form?.values?.name ?? ''}
-									aria-describedby={form?.errors?.name ? 'name-error' : undefined}
-									aria-invalid={form?.errors?.name ? 'true' : undefined}
-									required
-								/>
-							</div>
-						{/if}
+						<div class={['form-field', { error: form?.errors?.name }]}>
+							<label for="name">
+								{m.contact_name_label()} <span>({m.contact_required()})</span>
+							</label>
+							{#if form?.errors?.name}<p class="field-error" id="name-error">
+									{m.contact_error_name()}
+								</p>{/if}
+							<input
+								id="name"
+								name="name"
+								type="text"
+								autocomplete="name"
+								value={form?.values?.name ?? ''}
+								aria-describedby={form?.errors?.name ? 'name-error' : undefined}
+								aria-invalid={form?.errors?.name ? 'true' : undefined}
+								required
+							/>
+						</div>
 
 						<div class={['form-field', { error: form?.errors?.email }]}>
 							<label for="email">
@@ -205,25 +193,23 @@
 							</div>
 						{/if}
 
-						{#if !isWaitlist}
-							<div class={['form-field', { error: form?.errors?.message }]}>
-								<label for="message">
-									{m.contact_message_label()} <span>({m.contact_required()})</span>
-								</label>
-								<p class="field-hint" id="message-hint">{m.contact_message_hint()}</p>
-								{#if form?.errors?.message}<p class="field-error" id="message-error">
-										{m.contact_error_message()}
-									</p>{/if}
-								<textarea
-									id="message"
-									name="message"
-									rows="6"
-									aria-describedby={`message-hint${form?.errors?.message ? ' message-error' : ''}`}
-									aria-invalid={form?.errors?.message ? 'true' : undefined}
-									required>{form?.values?.message ?? ''}</textarea
-								>
-							</div>
-						{/if}
+						<div class={['form-field', { error: form?.errors?.message }]}>
+							<label for="message">
+								{m.contact_message_label()} <span>({m.contact_required()})</span>
+							</label>
+							<p class="field-hint" id="message-hint">{m.contact_message_hint()}</p>
+							{#if form?.errors?.message}<p class="field-error" id="message-error">
+									{m.contact_error_message()}
+								</p>{/if}
+							<textarea
+								id="message"
+								name="message"
+								rows="6"
+								aria-describedby={`message-hint${form?.errors?.message ? ' message-error' : ''}`}
+								aria-invalid={form?.errors?.message ? 'true' : undefined}
+								required>{form?.values?.message ?? ''}</textarea
+							>
+						</div>
 
 						<div class="website-field" aria-hidden="true">
 							<label for="website">Website</label>
@@ -238,15 +224,11 @@
 								disabled={submitting}
 								aria-busy={submitting}
 							>
-								{submitting
-									? m.contact_sending()
-									: isWaitlist
-										? m.contact_waitlist_submit()
-										: m.contact_submit()}
+								{submitting ? m.contact_sending() : m.contact_submit()}
 								<Send data-icon="inline-end" size={17} />
 							</button>
 							<p>
-								{isWaitlist ? m.contact_waitlist_privacy() : m.contact_privacy()}
+								{m.contact_privacy()}
 								<a href={privacyHref}>{m.contact_privacy_link()}</a>
 							</p>
 						</div>
